@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-release/
+data/vault.enc
+data/notes.json
+data/device.json
+data/config.json
+data/ai-config.json
+data/ai-usage.json
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,94 @@
+{
+  "name": "personal-console",
+  "version": "1.0.0",
+  "description": "个人控制台 - Windows 本地桌面应用",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:vite\" \"npm:dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "vite build",
+    "pack": "npm run build && node scripts/verify-pack-deps.cjs && node scripts/pack.cjs",
+    "start": "electron .",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "personal-console"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shier1218/personal-console.git"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.108.2",
+    "electron-updater": "^6.8.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "autoprefixer": "^10.5.0",
+    "concurrently": "^10.0.3",
+    "crypto-js": "^4.2.0",
+    "electron": "^42.4.0",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.5.15",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.0.16",
+    "wait-on": "^9.0.10"
+  },
+  "build": {
+    "appId": "com.personal.console",
+    "productName": "个人控制台",
+    "electronDist": "node_modules/electron/dist",
+    "nodeGypRebuild": false,
+    "beforeBuild": "scripts/before-build.cjs",
+    "directories": {
+      "output": "dist-release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/@supabase/**",
+      "**/node_modules/electron-updater/**",
+      "**/node_modules/builder-util-runtime/**",
+      "**/node_modules/ws/**",
+      "**/node_modules/tslib/**"
+    ],
+    "extraFiles": [
+      {
+        "from": "config",
+        "to": "config",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "shier1218",
+        "repo": "personal-console"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "个人控制台"
+    }
+  }
+}
